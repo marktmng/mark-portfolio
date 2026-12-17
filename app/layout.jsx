@@ -3,6 +3,7 @@ import PageTransition from "@/components/PageTransition";
 import ParticlesComponent from "@/components/ParticlesComponent";
 // import StairTransition from "@/components/StairTransition";
 import LoadingTransition from "@/components/LoadingTransition";
+import WheelScroller from "@/components/WheelScroller";
 import { JetBrains_Mono, Inter } from "next/font/google";
 import { ConvexClientProvider } from "./ConvexClientProvider";
 import "./globals.css";
@@ -28,7 +29,6 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={`${jetbrainsMono.className} ${inter.variable} flex flex-col min-h-screen`}>
         <Header />
-        {/* <StairTransition /> */}
         <LoadingTransition />
         <ConvexClientProvider>
           <PageTransition>
@@ -38,6 +38,7 @@ export default function RootLayout({ children }) {
           </PageTransition>
         </ConvexClientProvider>
         <ParticlesComponent id="particles" />
+        <WheelScroller />
       </body>
     </html>
   );

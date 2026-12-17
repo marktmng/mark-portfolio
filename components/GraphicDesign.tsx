@@ -872,6 +872,19 @@ const DesignerToolsDock: React.FC<DesignerToolsDockProps> = ({
     setGuidesEnabled,
 }) => {
     const [tooltipText, setTooltipText] = useState<string | null>(null);
+    const tooltipTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    const showTooltip = (text: string) => {
+        if (tooltipTimerRef.current) clearTimeout(tooltipTimerRef.current);
+        setTooltipText(text);
+        tooltipTimerRef.current = setTimeout(() => setTooltipText(null), 1800);
+    };
+
+    useEffect(() => {
+        return () => {
+            if (tooltipTimerRef.current) clearTimeout(tooltipTimerRef.current);
+        };
+    }, []);
 
     const tools = [
         { id: "select", key: "V", label: "Selection Tool (V)", icon: MousePointer },
@@ -884,34 +897,30 @@ const DesignerToolsDock: React.FC<DesignerToolsDockProps> = ({
     const handleToolClick = (toolId: string, label: string) => {
         setActiveTool(toolId);
         playTechTick();
-        setTooltipText(label);
-        setTimeout(() => setTooltipText(null), 1800);
+        showTooltip(label);
     };
 
     const handleGuidesToggle = () => {
-        setGuidesEnabled((prev) => {
-            const next = !prev;
-            if (next) playTechPop();
-            else playTechChirp();
-            setTooltipText(next ? "DESIGNER GUIDES: ACTIVE (⌘;)" : "DESIGNER GUIDES: OFF");
-            setTimeout(() => setTooltipText(null), 1800);
-            return next;
-        });
+        const next = !guidesEnabled;
+        setGuidesEnabled(next);
+        if (next) playTechPop();
+        else playTechChirp();
+        showTooltip(next ? "DESIGNER GUIDES: ACTIVE (⌘;)" : "DESIGNER GUIDES: OFF");
     };
 
     return (
         <aside
             aria-label="Adobe Creative Suite Tools Palette"
-            className="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-40 select-none flex flex-col items-center"
+            className="fixed left-[72px] 2xl:left-[88px] top-1/2 -translate-y-1/2 z-40 select-none hidden xl:flex flex-col items-center"
         >
             {/* Floating Toast Notification */}
             <AnimatePresence>
                 {tooltipText && (
                     <motion.div
-                        initial={{ opacity: 0, x: 10, scale: 0.95 }}
+                        initial={{ opacity: 0, x: -10, scale: 0.95 }}
                         animate={{ opacity: 1, x: 0, scale: 1 }}
-                        exit={{ opacity: 0, x: 10, scale: 0.95 }}
-                        className="absolute right-14 top-1/2 -translate-y-1/2 whitespace-nowrap px-3 py-1.5 rounded-xl bg-[#161615] border border-[#fac70f]/50 text-[#fac70f] text-xs font-mono shadow-2xl backdrop-blur-xl pointer-events-none"
+                        exit={{ opacity: 0, x: -10, scale: 0.95 }}
+                        className="absolute left-14 top-1/2 -translate-y-1/2 whitespace-nowrap px-3 py-1.5 rounded-xl bg-[#161615] border border-[#fac70f]/50 text-[#fac70f] text-xs font-mono shadow-2xl backdrop-blur-xl pointer-events-none"
                     >
                         {tooltipText}
                     </motion.div>
