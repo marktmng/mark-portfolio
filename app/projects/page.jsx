@@ -82,7 +82,7 @@ const projects = [
       "Next.js",
       "TypeScript",
       "React",
-      "Tailwind CSS",
+      "Tailwind",
       "Prisma ORM",
       "PostgreSQL",
       "Clerk Auth",
@@ -113,7 +113,7 @@ const projects = [
       "MediaPipe",
       "React",
       "JavaScript",
-      "Tailwind CSS",
+      "Tailwind",
       "Obsidian",
       "SQL",
       "n8n",
@@ -143,9 +143,9 @@ const projects = [
       "Node.js",
       "Express.js",
       "TypeScript",
-      "Next.js 16",
-      "React 19",
-      "Tailwind CSS 4",
+      "Next.js",
+      "React",
+      "Tailwind",
       "Prisma ORM",
       "PostgreSQL",
       "WebRTC",
@@ -170,11 +170,11 @@ const projects = [
     title: "Rossgrove Church Website",
     status: "PRODUCTION_ACTIVE",
     description:
-      "This full-stack church website was designed and developed for Rossgrove Church to manage sermons, events, and church information online. Built with Next.js, TypeScript, and Tailwind CSS, it includes secure authentication, role-based admin access, and a dynamic dashboard for managing sermons and events. Uses Prisma ORM with a PostgreSQL database hosted on Neon and is deployed on Vercel.",
+      "This full-stack church website was designed and developed for Rossgrove Church to manage sermons, events, and church information online. Built with Next.js, TypeScript, and Tailwind, it includes secure authentication, role-based admin access, and a dynamic dashboard for managing sermons and events. Uses Prisma ORM with a PostgreSQL database hosted on Neon and is deployed on Vercel.",
     stack: [
       "Next.js",
       "TypeScript",
-      "Tailwind CSS",
+      "Tailwind",
       "Shadcn UI",
       "Prisma ORM",
       "PostgreSQL",
@@ -198,7 +198,7 @@ const projects = [
     stack: [
       "Next.js",
       "React",
-      "Tailwind CSS",
+      "Tailwind",
       "JavaScript",
       "Framer Motion",
       "Three.js",
@@ -439,9 +439,8 @@ const ProjectImageSlider = ({
                 paginate(-1);
               }
             }}
-            className={`absolute inset-0 w-full h-full flex items-center justify-center ${
-              hasMultiple ? "cursor-grab active:cursor-grabbing" : ""
-            }`}
+            className={`absolute inset-0 w-full h-full flex items-center justify-center ${hasMultiple ? "cursor-grab active:cursor-grabbing" : ""
+              }`}
           >
             <div className="relative w-full h-full p-2 sm:p-4">
               <Image
@@ -534,11 +533,10 @@ const ProjectImageSlider = ({
                   goToSlide(dotIdx);
                 }}
                 aria-label={`Jump to screenshot ${dotIdx + 1}`}
-                className={`transition-all duration-300 rounded-full ${
-                  dotIdx === currentIdx
+                className={`transition-all duration-300 rounded-full ${dotIdx === currentIdx
                     ? "w-5 h-1.5 bg-[#fac70f] shadow-[0_0_8px_rgba(250,199,15,0.7)]"
                     : "w-1.5 h-1.5 bg-white/35 hover:bg-white/70"
-                }`}
+                  }`}
               />
             ))}
           </div>
@@ -598,9 +596,8 @@ const ProjectCard = ({ project, index, onOpenLightbox }) => {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Content Column */}
           <div
-            className={`space-y-6 lg:col-span-5 ${
-              isEven ? "lg:order-1" : "lg:order-2 lg:col-start-8"
-            }`}
+            className={`space-y-6 lg:col-span-5 ${isEven ? "lg:order-1" : "lg:order-2 lg:col-start-8"
+              }`}
           >
             {/* Top Index & Category */}
             <div className="flex flex-col gap-2 relative">
@@ -654,11 +651,10 @@ const ProjectCard = ({ project, index, onOpenLightbox }) => {
               {project.stack.map((item, idx) => (
                 <span
                   key={idx}
-                  className={`px-3 py-1 bg-white/5 border rounded-lg text-xs font-mono transition-colors ${
-                    project.isMobile && (item.includes("Android") || item.includes("Kotlin") || item.includes("React Native"))
+                  className={`px-3 py-1 bg-white/5 border rounded-lg text-xs font-mono transition-colors ${project.isMobile && (item.includes("Android") || item.includes("Kotlin") || item.includes("React Native"))
                       ? "border-emerald-500/30 text-emerald-300 hover:border-emerald-400/60"
                       : "border-white/10 text-white/80 hover:border-[#B5892D]/40"
-                  }`}
+                    }`}
                 >
                   #{item}
                 </span>
@@ -768,16 +764,14 @@ const ProjectCard = ({ project, index, onOpenLightbox }) => {
 
           {/* Preview Image / Terminal Shell Column */}
           <div
-            className={`lg:col-span-7 ${
-              isEven ? "lg:order-2" : "lg:order-1 lg:col-start-1"
-            }`}
+            className={`lg:col-span-7 ${isEven ? "lg:order-2" : "lg:order-1 lg:col-start-1"
+              }`}
           >
             <div
-              className={`relative rounded-2xl overflow-hidden shadow-2xl border bg-[#111110] group transition-all duration-300 ${
-                project.isMobile
+              className={`relative rounded-2xl overflow-hidden shadow-2xl border bg-[#111110] group transition-all duration-300 ${project.isMobile
                   ? "border-emerald-500/20 hover:border-emerald-400/60 hover:shadow-[0_0_35px_rgba(16,185,129,0.2)]"
                   : "border-white/10 hover:border-[#B5892D]/60 hover:shadow-[0_0_35px_rgba(181,137,45,0.2)]"
-              }`}
+                }`}
             >
               <HudCorners color={project.isMobile ? "#10B981" : "#B5892D"} size={8} />
 
@@ -835,11 +829,10 @@ const ProjectCard = ({ project, index, onOpenLightbox }) => {
 
               {/* Screen Content Container with Interactive Slider */}
               <div
-                className={`relative overflow-hidden ${
-                  project.isMobile
+                className={`relative overflow-hidden ${project.isMobile
                     ? "aspect-[16/10] sm:aspect-[16/10] bg-[#070b09]"
                     : "aspect-video lg:aspect-[16/10] bg-black/40"
-                }`}
+                  }`}
               >
                 <ProjectImageSlider
                   project={project}
@@ -991,11 +984,10 @@ const LightboxModal = ({ isOpen, onClose, images = [], initialIdx = 0 }) => {
                   setActiveIdx(idx);
                   playTechTick();
                 }}
-                className={`relative w-16 h-12 rounded-lg overflow-hidden border-2 transition-all shrink-0 ${
-                  idx === activeIdx
+                className={`relative w-16 h-12 rounded-lg overflow-hidden border-2 transition-all shrink-0 ${idx === activeIdx
                     ? "border-[#fac70f] shadow-[0_0_12px_rgba(250,199,15,0.6)] scale-105"
                     : "border-white/20 hover:border-white/50 opacity-60 hover:opacity-100"
-                }`}
+                  }`}
               >
                 <Image
                   src={img}
@@ -1159,11 +1151,10 @@ const Work = () => {
                     setSelectedFilter(cat);
                     playTechChirp();
                   }}
-                  className={`text-xs font-mono px-3.5 py-1.5 rounded-lg border transition-all duration-300 flex items-center gap-1.5 ${
-                    isSelected
+                  className={`text-xs font-mono px-3.5 py-1.5 rounded-lg border transition-all duration-300 flex items-center gap-1.5 ${isSelected
                       ? "bg-[#B5892D]/20 border-[#B5892D] text-[#fac70f] shadow-[0_0_12px_rgba(181,137,45,0.25)] font-semibold"
                       : "bg-white/[0.03] border-white/10 text-white/60 hover:bg-white/[0.08] hover:text-white"
-                  }`}
+                    }`}
                 >
                   {cat === "Mobile App" && <Smartphone className="w-3 h-3 text-emerald-400" />}
                   <span>{cat}</span>
