@@ -9,10 +9,15 @@ import { Element } from "react-scroll";
 import "./globals.css";
 import { motion, useScroll, useTransform } from "framer-motion";
 
+import dynamic from "next/dynamic";
 import Photo from "@/components/ui/Photo";
 import Social from "@/components/ui/Social";
 import Testimonials from "@/components/ui/Testimonials";
 import { playTechTick, playTechChirp, playTechPop } from "@/lib/techSound";
+
+const FeaturedProjects = dynamic(() => import("@/components/FeaturedProjects"), {
+  ssr: true,
+});
 
 const Home = () => {
   const { scrollY } = useScroll();
@@ -252,6 +257,9 @@ const Home = () => {
             </div>
           </motion.div>
         </div>
+
+        {/* Featured Projects Section with AI Robot Guide */}
+        <FeaturedProjects />
 
         {/* Testimonials Section */}
         <motion.div
